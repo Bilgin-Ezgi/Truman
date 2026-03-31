@@ -18,18 +18,18 @@
   .content
     .description=val.body
     .myTimer.hidden 0
-  .ui.bottom.two.attached.icon.buttons
+  .ui.bottom.three.attached.icon.buttons
     .ui.reply.button(tabindex='0')
       i.reply.icon
       |  Reply
-    //-ui.flag.button(tabindex='0')
+    .ui.flag.button(tabindex='0')
       i.flag.icon
       |  Flag
     .ui.labeled.button(tabindex='0')
       .ui.like.button(class=val.like? "red": null)
         i.heart.icon
         |  Like
-      a.ui.basic.red.left.pointing.label.count=val.likes
+      //-a.ui.basic.red.left.pointing.label.count=val.likes
   if val.comments.length > 0
     .content
       .ui.comments
@@ -46,12 +46,12 @@
                 a.author(href='/me')=user.profile.name || user.username || user.id
                 .metadata
                   span.date=(user.createdAt.getTime() + comment.time)
-                  .rating
+                  //- .rating
                     i.heart.icon(class=comment.liked ? "red" : null)
                     span.num=comment.likes+(comment.liked ? 1 : 0)
                     |  Likes
                 .text=comment.body
-                .actions
+                //- .actions
                   a.like.comment(class=comment.liked ? "red" : null ) !{comment.liked ? "Unlike" : "Like"}
           //- Else this is a normal comment from the script
           else
@@ -62,12 +62,12 @@
                 a.author(href='/user/'+comment.actor.username)=comment.actor.profile.name
                 .metadata
                   span.date=(user.createdAt.getTime() + comment.time)
-                  .rating
+                  //- .rating
                     i.heart.icon(class=comment.liked ? "red" : null)
                     span.num=comment.likes+(comment.liked ? 1 : 0)
                     |  Likes
                 .text=comment.body
-                .actions
+                //- .actions
                   a.like.comment(class=comment.liked ? "red" : null ) !{comment.liked ? "Unlike" : "Like"}
                   //-a.flag.comment Flag
   .extra.content
